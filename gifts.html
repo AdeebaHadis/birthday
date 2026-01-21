@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Wishes for Izyan 🎁</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0f0f1e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .title {
+            font-size: 3.5rem;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 15px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+            opacity: 0;
+            animation: fadeInDown 1s forwards 0.3s;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: #a8b8d8;
+            text-align: center;
+            margin-bottom: 70px;
+            opacity: 0;
+            animation: fadeIn 1s forwards 0.6s;
+        }
+
+        @keyframes fadeInDown {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .gifts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            max-width: 1400px;
+            width: 100%;
+            margin-bottom: 60px;
+            opacity: 0;
+            animation: scaleIn 0.8s forwards 0.9s;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .gift-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 40px 30px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gift-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 0%, rgba(255, 255, 255, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+
+        .gift-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 255, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .gift-card:hover::before {
+            opacity: 1;
+        }
+
+        .gift-card:nth-child(1) {
+            border-color: rgba(245, 87, 108, 0.3);
+        }
+
+        .gift-card:nth-child(2) {
+            border-color: rgba(0, 242, 254, 0.3);
+        }
+
+        .gift-card:nth-child(3) {
+            border-color: rgba(56, 249, 215, 0.3);
+        }
+
+        .gift-card:nth-child(4) {
+            border-color: rgba(255, 184, 77, 0.3);
+        }
+
+        .gift-card:nth-child(5) {
+            border-color: rgba(255, 107, 129, 0.3);
+        }
+
+        .gift-card:nth-child(6) {
+            border-color: rgba(138, 101, 234, 0.3);
+        }
+
+        .gift-card:nth-child(7) {
+            border-color: rgba(255, 159, 64, 0.3);
+        }
+
+        .gift-card:nth-child(8) {
+            border-color: rgba(88, 214, 141, 0.3);
+        }
+
+        .gift-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            position: relative;
+        }
+
+        .gift-card:nth-child(1) .gift-icon {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+        }
+
+        .gift-card:nth-child(2) .gift-icon {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            box-shadow: 0 10px 30px rgba(0, 242, 254, 0.4);
+        }
+
+        .gift-card:nth-child(3) .gift-icon {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            box-shadow: 0 10px 30px rgba(56, 249, 215, 0.4);
+        }
+
+        .gift-card:nth-child(4) .gift-icon {
+            background: linear-gradient(135deg, #ffd89b 0%, #ff9a44 100%);
+            box-shadow: 0 10px 30px rgba(255, 184, 77, 0.4);
+        }
+
+        .gift-card:nth-child(5) .gift-icon {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            box-shadow: 0 10px 30px rgba(255, 107, 129, 0.4);
+        }
+
+        .gift-card:nth-child(6) .gift-icon {
+            background: linear-gradient(135deg, #a18cd1 0%, #fbc2eb 100%);
+            box-shadow: 0 10px 30px rgba(138, 101, 234, 0.4);
+        }
+
+        .gift-card:nth-child(7) .gift-icon {
+            background: linear-gradient(135deg, #ffa751 0%, #ffe259 100%);
+            box-shadow: 0 10px 30px rgba(255, 159, 64, 0.4);
+        }
+
+        .gift-card:nth-child(8) .gift-icon {
+            background: linear-gradient(135deg, #56ab2f 0%, #a8e063 100%);
+            box-shadow: 0 10px 30px rgba(88, 214, 141, 0.4);
+        }
+
+        .gift-from {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #888;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .gift-name {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 20px;
+        }
+
+        .gift-card:nth-child(1) .gift-name {
+            color: #f5576c;
+        }
+
+        .gift-card:nth-child(2) .gift-name {
+            color: #00f2fe;
+        }
+
+        .gift-card:nth-child(3) .gift-name {
+            color: #38f9d7;
+        }
+
+        .gift-card:nth-child(4) .gift-name {
+            color: #ffb84d;
+        }
+
+        .gift-card:nth-child(5) .gift-name {
+            color: #ff6b81;
+        }
+
+        .gift-card:nth-child(6) .gift-name {
+            color: #b565d8;
+        }
+
+        .gift-card:nth-child(7) .gift-name {
+            color: #ff9f40;
+        }
+
+        .gift-card:nth-child(8) .gift-name {
+            color: #58d68d;
+        }
+
+        .gift-preview {
+            text-align: center;
+            color: #aaa;
+            font-size: 1rem;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .click-hint {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.92);
+            z-index: 999;
+            display: none;
+            backdrop-filter: blur(8px);
+        }
+
+        .overlay.show {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 60px 50px;
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.7);
+            max-width: 700px;
+            width: 90%;
+            z-index: 1000;
+            display: none;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-content.show {
+            display: block;
+            animation: modalSlideIn 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        @keyframes modalSlideIn {
+            0% { 
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.7) rotateX(20deg);
+            }
+            100% { 
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1) rotateX(0);
+            }
+        }
+
+        .modal-icon {
+            font-size: 5rem;
+            text-align: center;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.5));
+        }
+
+        .modal-title {
+            font-size: 2.2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            color: #fff;
+        }
+
+        .modal-text {
+            color: #ddd;
+            line-height: 2;
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .modal-signature {
+            text-align: right;
+            font-style: italic;
+            color: #aaa;
+            font-size: 1.1rem;
+            margin-top: 30px;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 71, 87, 0.9);
+            color: white;
+            border: none;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.8rem;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .close-btn:hover {
+            background: #ff3838;
+            transform: rotate(90deg) scale(1.1);
+        }
+
+        .next-page-btn {
+            padding: 18px 50px;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transition: all 0.3s;
+            font-weight: bold;
+            opacity: 0;
+            animation: fadeIn 1s forwards 1.2s;
+        }
+
+        .next-page-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.5);
+        }
+
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            z-index: 10000;
+            pointer-events: none;
+        }
+
+        @keyframes confettiFall {
+            to {
+                transform: translateY(100vh) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            .subtitle {
+                font-size: 1.1rem;
+            }
+            .gifts-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">🎁 Special Messages for You</h1>
+        <p class="subtitle">Click on each card to reveal heartfelt birthday wishes</p>
+        
+        <div class="gifts-grid">
+            <div class="gift-card" onclick="openGift(1)">
+                <div class="gift-icon">💖</div>
+                <div class="gift-from">From</div>
+                <div class="gift-name">Habibti</div>
+                <div class="gift-preview">"You're not just a friend..."</div>
+                <div class="click-hint">✨ Click to read message</div>
+            </div>
+
+            <div class="gift-card" onclick="openGift(2)">
+                <div class="gift-icon">👥</div>
+                <div class="gift-from">From</div>
+                <div class="gift-name">Ravi</div>
+                <div class="gift-preview">"Happy Birthday to the coolest..."</div>
+                <div class="click-hint">✨ Click to read message</div>
+            </div>
+
+            <div class="gift-card" onclick="openGift(3)">
+                <div class="gift-icon">💪</div>
+                <div class="gift-from">From</div>
+                <div class="gift-name">Your Nehal</div>
+                <div class="gift-preview">"Wishing you a year filled..."</div>
+                <div class="click-hint">✨ Click to read message</div>
+            </div>
+
+            <div class="gift-card" onclick="openGift(4)">
+                <div class="gift-icon">😊</div>
+                <div class="gift-from">From</div>
+                <div class="gift-name">Your Little Sis</div>
+                <div class="gift-preview">"Happy Birthday to my dear brother..."</div>
+                <div class="click-hint">✨ Click to read message</div>
+            </div>
+
+            <div class="gift-card" onclick="openGift(5)">
+                <div class="gift-icon">🌺</div>
+                <div class="gift-from">From</div>
+                <div class="gift-name">Your Sis</div>
+                <div class="gift-preview">"Happy happy birthday Azim..."</div>
+                <div class="click-hint">✨ Click to read message</div>
+            </div>
+
+            <div class="gift-card" onclick="openGift(6)">
+                <div class="gift-icon">🎮</div>
+                <div class="gift-from">From</div>
+                <div class="gift-name">Rajat</div>
+                <div class="gift-preview">"Bro, another year wiser..."</div>
+                <div class="click-hint">✨ Click to read message</div>
+            </div>
+
+            <div class="gift-card" onclick="openGift(7)">
+                <div class="gift-icon">🎸</div>
+                <div class="gift-from">From</div>
+                <div class="gift-name">Sandeep</div>
+                <div class="gift-preview">"Happy Birthday dude..."</div>
+                <div class="click-hint">✨ Click to read message</div>
+            </div>
+
+            <div class="gift-card" onclick="openGift(8)">
+                <div class="gift-icon">⚡</div>
+                <div class="gift-from">From</div>
+                <div class="gift-name">Sehran</div>
+                <div class="gift-preview">"Wishing you an epic birthday..."</div>
+                <div class="click-hint">✨ Click to read message</div>
+            </div>
+        </div>
+
+        <button class="next-page-btn" onclick="goToFinalPage()">🎉 Grand Finale →</button>
+    </div>
+
+    <div class="overlay" id="overlay" onclick="closeModal()"></div>
+    <div class="modal-content" id="modalContent">
+        <button class="close-btn" onclick="closeModal()">×</button>
+        <div class="modal-icon" id="modalIcon"></div>
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <div id="modalText"></div>
+        <div class="modal-signature" id="modalSignature"></div>
+    </div>
+
+    <script>
+        const giftMessages = {
+            1: {
+                icon: "💜",
+                title: "Best Wishes from Ikra",
+                paragraphs: [
+                    "Izyan, you're not just a friend, you're family! Thank you for all the amazing memories, the laughs, and being there through thick and thin.",
+                    "May this year bring you everything you've dreamed of and more. Here's to endless adventures ahead!",
+                    "You deserve all the happiness in the world! 🚀",
+                    "Kabhi phool bn jana, Kabhi darkhat bn jana...",
+                    "Kabhi andhi bn jana ya kabhi toofan bn jana...",
+                    "Chahe jitna dur jana utna dur chle jana tum...",
+                    "Lekin din ke akhri waqt mein tum humesha mera bn jana..."
+                ],
+                signature: "— Your Habibbti Ikra"
+            },
+            2: {
+                icon: "🎊",
+                title: "From Ravi",
+                paragraphs: [
+                    "Happy Birthday, Azim! 🎂 I hope this year brings you success, happiness,",
+                    "And just enough challenges to keep life interesting—but not so many that you start questioning all your life choices.",
+                    "You deserve the best, even though you sometimes act like you were put on Earth just to test everyone's patience.",
+                    "For being real, loyal, and genuinely one of a kind. Enjoy your day to the fullest! 🎉✨"
+                ],
+                signature: "— Ravi"
+            },
+            3: {
+                icon: "💪",
+                title: "From Nehal",
+                paragraphs: [
+                    "Wishing you a year filled with health, happiness, and success in everything you do.",
+                    "You make us so proud every single day with your kindness, determination, and beautiful spirit.",
+                    "May all your dreams come true, and may you always find reasons to smile. We love you more than words can say! 🌟"
+                ],
+                signature: "— Your Nehal"
+            },
+            4: {
+                icon: "😊",
+                title: "From Sumedha",
+                paragraphs: [
+                    "Happy Birthday to my dear brother who made me realise how it feels to have an amazing elder brother",
+                    "With whom I can be myself and be a little girl who has nothing to worry about...",
+                    "Wish you all the happiness! 💕"
+                ],
+                signature: "— Your Little Sis, Sumedha"
+            },
+            5: {
+                icon: "🌺",
+                title: "From Anushree",
+                paragraphs: [
+                    "Wishing you Happy happy birthday Azim 🎂 🎉🎉",
+                    "May you have a wonderful day and years ahead ✨",
+                    "Thank You for supporting me in hard times",
+                    "I'll always be grateful for that 💫"
+                ],
+                signature: "— Anushree"
+            },
+            6: {
+                icon: "🎮",
+                title: "From Rajat",
+                paragraphs: [
+                    "Bro, another year wiser (or so we hope! 😄)!",
+                    "Here's to more gaming sessions, crazy adventures, and memories that'll last a lifetime.",
+                    "May this year bring you everything you're grinding for—success, happiness, and maybe a few legendary loot drops in life! 🎯",
+                    "Keep being the awesome person you are. Happy Birthday, legend! 🚀"
+                ],
+                signature: "— Rajat"
+            },
+            7: {
+                icon: "🎸",
+                title: "From Sandeep",
+                paragraphs: [
+                    "Happy Birthday dude! 🎉",
+                    "Another year of being absolutely legendary! Thanks for all the good vibes, the laughs, and being someone I can always count on.",
+                    "May this year rock even harder than the last—more success, more adventures, and definitely more reasons to celebrate! 🎊",
+                    "Stay awesome, stay you. Let's make this year unforgettable! 🔥"
+                ],
+                signature: "— Sandeep"
+            },
+            8: {
+                icon: "⚡",
+                title: "From Sehran",
+                paragraphs: [
+                    "Wishing you an epic birthday filled with joy, laughter, and all the things that make you happy! 🎂",
+                    "You're one of those rare people who makes everything better just by being around. Thanks for being such a genuine friend.",
+                    "Here's to achieving all your goals this year and having an absolute blast doing it! 🌟",
+                    "Keep shining bright, my friend. The world needs more people like you! ⚡"
+                ],
+                signature: "— Sehran"
+            }
+        };
+
+        function createConfetti() {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f9ca24', '#6c5ce7', '#fd79a8', '#ffd700'];
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-10px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animation = `confettiFall ${2 + Math.random() * 2}s linear forwards`;
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                document.body.appendChild(confetti);
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+
+        function openGift(giftNumber) {
+            const message = giftMessages[giftNumber];
+            
+            document.getElementById('modalIcon').textContent = message.icon;
+            document.getElementById('modalTitle').textContent = message.title;
+            
+            const textContainer = document.getElementById('modalText');
+            textContainer.innerHTML = '';
+            message.paragraphs.forEach(para => {
+                const p = document.createElement('p');
+                p.className = 'modal-text';
+                p.textContent = para;
+                textContainer.appendChild(p);
+            });
+            
+            document.getElementById('modalSignature').textContent = message.signature;
+            
+            document.getElementById('overlay').classList.add('show');
+            document.getElementById('modalContent').classList.add('show');
+            
+            createConfetti();
+        }
+
+        function closeModal() {
+            document.getElementById('overlay').classList.remove('show');
+            document.getElementById('modalContent').classList.remove('show');
+        }
+
+        function goToFinalPage() {
+            sessionStorage.setItem('fromGifts', 'true');
+            window.location.href = 'finale.html';
+        }
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>
