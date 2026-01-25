@@ -22,17 +22,11 @@ A multi-page interactive birthday website featuring animated celebrations, photo
   - Dynamic sassy messages that change with each selection
   - Category-specific personalized compliments
   - In-modal "Another Surprise!" button for continuous browsing
-- **Instagram-inspired card design** with glassmorphism
-- **Modal image viewer** with smooth transitions
-- **Grid and single-photo viewing modes**
 
 ### 🎁 Page 3: Gift Messages (gifts.html)
 - **8 personalized message cards** from different people
 - **Click-to-reveal** message modals with animations
 - **Confetti burst** when opening each card
-- **Unique gradient themes** for each person
-- **Heartfelt birthday wishes** with custom signatures
-- **Smooth modal animations** with backdrop blur
 
 ### 🎆 Page 4: Grand Finale (finale.html)
 - **Epic celebration button** that triggers:
@@ -41,10 +35,6 @@ A multi-page interactive birthday website featuring animated celebrations, photo
   - Balloon animations
   - Confetti rain
   - Emoji bursts
-- **Heartfelt final message** with golden highlights
-- **10-second celebration sequence**
-- **Professional closing** with inspiring wishes
-  
 
 ## 🚀 Getting Started- HOW TO DEPLOY:-
 
