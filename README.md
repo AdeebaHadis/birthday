@@ -3,7 +3,6 @@
 A multi-page interactive birthday website featuring animated celebrations, photo galleries, personalized gift messages, and a grand finale. Built with pure HTML, CSS, and JavaScript for an unforgettable birthday experience.
 ![Screenshot](screenshots/Screenshot%202026-01-26%20010401.png)
 
-<img src="screenshots/Screenshot 2026-01-26 010401.png" width="600">
 
 ## ✨ Features Overview
 
@@ -15,6 +14,8 @@ A multi-page interactive birthday website featuring animated celebrations, photo
 - **Confetti explosions** and firework effects
 - **Responsive celebration** sequence
 
+![Screenshot](screenshots/Screenshot%202026-01-26%20010435.png)
+
 ### 📸 Page 2: Photo Gallery (gallery.html)
 - **Three Memory Categories**:
   - Personal memories (You)
@@ -25,11 +26,15 @@ A multi-page interactive birthday website featuring animated celebrations, photo
   - Dynamic sassy messages that change with each selection
   - Category-specific personalized compliments
   - In-modal "Another Surprise!" button for continuous browsing
+ 
+![Screenshot](screenshots/Screenshot%202026-01-26%20010518.png)
 
 ### 🎁 Page 3: Gift Messages (gifts.html)
 - **8 personalized message cards** from different people
 - **Click-to-reveal** message modals with animations
 - **Confetti burst** when opening each card
+
+![Screenshot](screenshots/Screenshot%202026-01-26%20010601.png)
 
 ### 🎆 Page 4: Grand Finale (finale.html)
 - **Epic celebration button** that triggers:
@@ -38,6 +43,8 @@ A multi-page interactive birthday website featuring animated celebrations, photo
   - Balloon animations
   - Confetti rain
   - Emoji bursts
+
+![Screenshot](screenshots/Screenshot%202026-01-26%20010627.png)
 
 ## 🚀 Getting Started- HOW TO DEPLOY:-
 
