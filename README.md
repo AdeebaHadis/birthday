@@ -2,6 +2,8 @@
 
 A multi-page interactive birthday website featuring animated celebrations, photo galleries, personalized gift messages, and a grand finale. Built with pure HTML, CSS, and JavaScript for an unforgettable birthday experience.
 
+<img src="Screenshot%202026-01-26%20010401.png" width="600">
+
 ## ✨ Features Overview
 
 ### 🎉 Page 1: Birthday Cake Landing (index.html)
