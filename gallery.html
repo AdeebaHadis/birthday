@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Memories with Friends 📸</title>
+    <title>Memories with Dear Ones 📸</title>
     <style>
         * {
             margin: 0;
@@ -209,7 +210,7 @@
             backdrop-filter: blur(20px);
             border-radius: 30px;
             padding: 40px;
-            max-width: 900px;
+            max-width: 1200px;
             width: 90%;
             max-height: 90vh;
             overflow-y: auto;
@@ -245,6 +246,7 @@
             justify-content: center;
             transition: all 0.3s;
             border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 10;
         }
 
         .close-btn:hover {
@@ -255,6 +257,7 @@
         .modal-header {
             color: white;
             margin-bottom: 30px;
+            text-align: left;
         }
 
         .modal-title {
@@ -267,9 +270,32 @@
             font-size: 1.1rem;
         }
 
+        .modal-surprise-btn {
+            margin-top: 30px;
+            padding: 15px 45px;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s;
+            font-weight: bold;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .modal-surprise-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(89, 119, 130, 0.521);
+        }
+
+        /* Gallery Grid Mode */
         .photo-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
             gap: 20px;
             margin-bottom: 20px;
         }
@@ -290,6 +316,13 @@
             overflow: hidden;
         }
 
+        .photo-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
         .photo-item:hover {
             transform: scale(1.05);
         }
@@ -300,6 +333,27 @@
 
         .photo-item:nth-child(3n) {
             background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        /* Surprise Mode */
+        .photo-grid.surprise-mode {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .photo-grid.surprise-mode .photo-item {
+            max-width: 600px;
+            width: 100%;
+            aspect-ratio: auto;
+            max-height: none;
+        }
+
+        .photo-grid.surprise-mode .photo-item img {
+            width: 100%;
+            height: auto;
+            max-height: 60vh;
+            object-fit: contain;
         }
 
         .next-page-btn {
@@ -321,6 +375,14 @@
         .next-page-btn:hover {
             transform: translateY(-3px);
             box-shadow: 0 12px 30px rgba(245, 87, 108, 0.4);
+        }
+
+        .surprise-btn {
+            background: linear-gradient(135deg, #66d6ea 0%, #764ba2 100%);
+        }
+
+        .surprise-btn:hover {
+            box-shadow: 0 12px 30px rgba(102, 126, 234, 0.4);
         }
 
         .sparkle {
@@ -364,17 +426,22 @@
             .modal-title {
                 font-size: 1.8rem;
             }
+            .next-page-btn {
+                font-size: 1rem;
+                padding: 12px 30px;
+                margin: 10px;
+            }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1 class="title">📸 Memories with Friends</h1>
+        <h1 class="title"> 📸 Memories ✨ </h1>
         <p class="subtitle">Click on any card to see our amazing moments together</p>
         
         <div class="gallery-container">
             <div class="instagram-grid">
-                <div class="insta-card" onclick="openModal('a')">
+                <div class="insta-card" onclick="openGallery('a')">
                     <div class="insta-image">
                         <div class="card-number">Click to View</div>
                         <div class="card-icon">👤</div>
@@ -385,30 +452,36 @@
                     </div>
                 </div>
 
-                <div class="insta-card" onclick="openModal('d')">
-                    <div class="insta-image">
-                        <div class="card-number">Click to View</div>
-                        <div class="card-icon">💖</div>
-                    </div>
-                    <div class="card-content">
-                        <div class="card-title">Memories with Ikra 💖</div>
-                        <div class="card-description">Special moments we'll never forget - tap to explore!</div>
-                    </div>
-                </div>
-
-                <div class="insta-card" onclick="openModal('e')">
+                <div class="insta-card" onclick="openGallery('d')">
                     <div class="insta-image">
                         <div class="card-number">Click to View</div>
                         <div class="card-icon">👥</div>
                     </div>
                     <div class="card-content">
                         <div class="card-title">Memories with Friends 👥</div>
-                        <div class="card-description">Good times and great vibes - tap to explore!</div>
+                        <div class="card-description">Special moments we'll never forget - tap to explore!</div>
                     </div>
                 </div>
 
+                <div class="insta-card" onclick="openGallery('e')">
+                    <div class="insta-image">
+                        <div class="card-number">Click to View</div>
+                        <div class="card-icon">💖</div>
+                    </div>
+                    <div class="card-content">
+                        <div class="card-title">Memories with family and relatives 💖</div>
+                        <div class="card-description">Good times and great vibes - tap to explore!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
-        <center></center><button class="next-page-btn" onclick="goToGifts()">🎁 Continue to Gift Messages →</button>
+        <center>
+            <button class="next-page-btn surprise-btn" onclick="showSurprise()" style="margin-right: 20px;">
+                ✨ Surprise Me! ✨
+            </button>
+            <button class="next-page-btn" onclick="goToGifts()">🎁 Continue to Gift Messages →</button>
+        </center>
     </div>
 
     <!-- Modal -->
@@ -420,6 +493,7 @@
                 <p class="modal-subtitle" id="modalSubtitle">Our journey together</p>
             </div>
             <div class="photo-grid" id="photoGrid"></div>
+            <button class="modal-surprise-btn" id="modalSurpriseBtn" onclick="showSurprise()" style="display: none;">✨ Another Surprise! ✨</button>
         </div>
     </div>
 
@@ -429,90 +503,233 @@
                 title: "Memories of You",
                 subtitle: "All your amazing moments together",
                 photos: [
-                    "1000003769.jpg",
-                    "1000017344.jpg",
-                    "1000030635.jpg",
-                    "1000051761.jpg"
+                    "WhatsApp Image 2026-01-09 at 18.48.48.jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.50.13.jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.50.22.jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.50.55 (2).jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.50.55.jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.50.56 (2).jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.50.57 (2).jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.50.57.jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.50.58 (1).jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.50.58.jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.50.59 (2).jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.54.33.jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.55.06.jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.55.07 (1).jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.55.07 (2).jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.55.07 (3).jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.55.07.jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.55.09 (1).jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.44.21 (1).jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.44.21.jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.44.31.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.19.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.28 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.28.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.29 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.29.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.30 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.30.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.32 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.32 (2).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.32.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.33 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.33 (2).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.33.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.34 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.34.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.38.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.39.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.41 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.42.jpeg",                    
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.44.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.49.27 (1).jpeg",
+
                 ]
             },
             
             d: {
-                title: "Memories with Ikra",
+                title: "Memories with Friends",
                 subtitle: "The Special moments",
                 photos: [
-                    "1000004914.jpg",
-                    "1000028058.jpg",
-                    "1000048711.jpg",
-                    "1000053917.jpg",
-                    "WhatsApp Image 2025-11-25 at 14.13.12_f1c5fe34.jpg",
-                    "WhatsApp Image 2025-11-25 at 13.52.49_973d0d0b.jpg",
-                    "WhatsApp Image 2025-11-25 at 14.13.12_f1c5fe34.jpg"
-
+                    "WhatsApp Image 2026-01-09 at 18.49.05.jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.49.34.jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.50.55 (1).jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.50.56 (1).jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.50.57 (1).jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.50.59 (1).jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.50.59.jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.51.01.jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.51.32.jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.52.20.jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.53.05 (1).jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.53.05 (2).jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.53.05.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.27 (2).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.35.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.36 (2).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.38 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.41.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.43 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.43 (2).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.43 (3).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.46 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.46 (2).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.46.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.44.23.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.44.24 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.44.27 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.44.27.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.49.27.jpeg"
                 ]
             },
             e: {
-                title: "Memories with Friends",
+                title: "Memories with Family & Relatives",
                 subtitle: "Good times and great vibes",
                 photos: [
-                    "WhatsApp Image 2025-11-25 at 16.03.36_8a6d6e1d.jpg",
-                    "WhatsApp Image 2025-11-25 at 16.03.36_17e0677a.jpg",
-                    "WhatsApp Image 2025-11-25 at 16.03.36_bc5934da.jpg",
-                    "WhatsApp Image 2025-11-25 at 16.05.13_ff6c3b8e.jpg",
-                    "WhatsApp Image 2025-11-25 at 16.05.24_f6947455.jpg",
-                    "WhatsApp Image 2025-11-25 at 16.05.38_de55273e.jpg"
-                ]
-            },
-            f: {
-                title: "Memories with F",
-                subtitle: "Incredible journey",
-                photos: [
-                    "Photo 1: Dance party 💃",
-                    "Photo 2: Book club 📚",
-                    "Photo 3: Yoga session 🧘",
-                    "Photo 4: BBQ night 🍖",
-                    "Photo 5: Marathon run 🏃",
-                    "Photo 6: New Year's Eve 🎆"
+                    "WhatsApp Image 2026-01-09 at 18.51.00 (1).jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.51.00.jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.51.16.jpeg",
+                    "WhatsApp Image 2026-01-09 at 18.55.09.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.37.46.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.37.47.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.37.48 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.37.48.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.37.49 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.37.49 (2).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.37.50.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.37.51.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.37.52 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.37.52 (2).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.37.52.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.37.53 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.37.53.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.19 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.19 (2).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.20.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.21.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.22.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.23 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.24.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.25 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.25 (2).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.26.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.27 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.27.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.35 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.38.44 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.44.04.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.44.05.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.44.06.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.44.07 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.44.07.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.44.12 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.44.12 (2).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.44.22.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.44.24.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.44.28 (1).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.44.28 (2).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.44.28.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.44.30.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.49.25.jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.49.26 (2).jpeg",
+                    "New folder/WhatsApp Image 2026-01-22 at 16.49.26.jpeg",
+
                 ]
             }
         };
 
-        function openModal(person) {
+        const sassyMessages = {
+            a: [
+                "Look at you being all photogenic and stuff! 💁‍♀️✨",
+                "Bestie alert! This is what main character energy looks like! 🌟",
+                "Okay but like... you ATE and left no crumbs! 🔥",
+                "POV: You're literally gorgeous and you know it 💅",
+                "Not you serving looks in every single pic! 😍",
+                "The camera loves you more than I love snacks... and that's saying something! 📸💖",
+                "Sister appreciation post because you're THAT girl! ✨👑",
+                "Sister appreciation post because you're THAT girl! ✨👑",
+                "Living proof that confidence is the best outfit! 💫",
+                "You really woke up and chose to slay every single day huh? 😏✨",
+                "Main character energy? More like THE ONLY character! 🌟👑",
+                "Serving looks and taking names like it's your job! 💅🔥",
+                "The level of cute in this pic should be illegal! 🚨💖",
+                "Not even trying and still outshining everyone! ✨😎",
+                "This is what 'effortlessly iconic' looks like! 💫",
+                "You're not just a snack, you're the whole meal! 🍽️✨"
+            ],
+            d: [
+                "Squad goals? Nah, we SET the goals! 👯‍♀️💯",
+                "When the whole crew shows up looking like THAT! 🔥",
+                "Friends who slay together, stay together! 💃✨",
+                "Not us being the coolest friend group ever! 😎",
+                "The vibes? Immaculate. The squad? Iconic! 🌟",
+                "We don't do boring... clearly! 🎉",
+                "Your friends are almost as cool as you... ALMOST! 😏💕",
+                "Your friends are almost as cool as you... ALMOST! 😏💕",
+                "The definition of 'living our best life' right here! 🌈✨",
+                "When your squad is literally perfect! No notes! 📝❌",
+                "Friendship level: Elite! Nobody does it better! 👑💯",
+                "The energy in this pic is unmatched! ⚡✨",
+                "This is what happens when legends unite! 🌟🔥",
+                "Main character energy but make it GROUP! 👥💫",
+                "We're not just friends, we're a whole VIBE! 🎵✨",
+                "The crew that glows together, grows together! 🌟💖"
+            ],
+            e: [
+                "Family that slays together, stays together! 👨‍👩‍👧‍👦✨",
+                "When even your relatives are iconic! 💁‍♀️",
+                "POV: Your family is cooler than everyone else's! 😎",
+                "Not the whole fam serving looks! 📸💖",
+                "Blood makes you related, vibes make you family! 🌟",
+                "When the gene pool is THIS good! 💅✨",
+                "Family reunions but make it ✨aesthetic✨ 👑",
+                "Born into greatness, literally! 🌟👑",
+                "The family tree? More like the family GLOW-UP! ✨🌳",
+                "When your whole family has main character energy! 💫",
+                "Blessed with the best genes AND the best vibes! 🧬✨",
+                "Family goals achieved and EXCEEDED! 💯💖",
+                "This is what winning the family lottery looks like! 🎰✨",
+                "The fam that slays together creates memories forever! 📸💕",
+                "Related by blood, connected by iconic vibes! 👑🌟"
+            ]
+        };
+
+        // Function to open regular gallery (all photos in grid)
+        function openGallery(person) {
             const modal = document.getElementById('photoModal');
             const modalTitle = document.getElementById('modalTitle');
             const modalSubtitle = document.getElementById('modalSubtitle');
             const photoGrid = document.getElementById('photoGrid');
+            const modalSurpriseBtn = document.getElementById('modalSurpriseBtn');
 
             const data = memories[person];
             modalTitle.textContent = data.title;
             modalSubtitle.textContent = data.subtitle;
 
+            // Remove surprise mode
+            photoGrid.classList.remove('surprise-mode');
             photoGrid.innerHTML = '';
+            
             data.photos.forEach(photo => {
                 const photoItem = document.createElement('div');
                 photoItem.className = 'photo-item';
                 
-                // Check if it's an image file (for person 'a') or text
                 if (photo.includes('.jpg') || photo.includes('.png') || photo.includes('.jpeg')) {
                     const img = document.createElement('img');
                     img.src = photo;
-                    img.style.width = '100%';
-                    img.style.height = '100%';
-                    img.style.objectFit = 'cover';
-                    img.style.borderRadius = '15px';
                     
-                    // Add error handler to show if image fails to load
                     img.onerror = function() {
-                        photoItem.innerHTML = `<div style="padding: 20px; text-align: center;">📷<br>Image not found:<br><small>${photo}</small><br><br>Please check:<br>1. File is in same folder as HTML<br>2. Filename matches exactly</div>`;
+                        photoItem.innerHTML = `<div style="padding: 20px; text-align: center;">📷<br>Image not found:<br><small>${photo}</small></div>`;
                     };
                     
-                    // Show loading state
-                    photoItem.innerHTML = '<div style="padding: 20px;">Loading image...</div>';
+                    photoItem.innerHTML = '<div style="padding: 20px;">Loading...</div>';
                     img.onload = function() {
                         photoItem.innerHTML = '';
                         photoItem.appendChild(img);
                     };
                     
-                    // Append img to trigger loading
                     photoItem.appendChild(img);
                 } else {
                     photoItem.textContent = photo;
@@ -521,6 +738,74 @@
                 photoGrid.appendChild(photoItem);
             });
 
+            // Hide surprise button in gallery mode
+            modalSurpriseBtn.style.display = 'none';
+
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        // Function to show surprise (single random photo)
+        function showSurprise() {
+            // Get all photos from all categories
+            const allPhotos = [];
+            const categories = ['a', 'd', 'e'];
+            
+            categories.forEach(cat => {
+                memories[cat].photos.forEach(photo => {
+                    allPhotos.push({ photo: photo, category: cat });
+                });
+            });
+
+            // Pick a random photo
+            const randomIndex = Math.floor(Math.random() * allPhotos.length);
+            const selectedPhoto = allPhotos[randomIndex];
+            
+            // Pick a random message from the corresponding category
+            const messages = sassyMessages[selectedPhoto.category];
+            const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+            
+            // Create and show single photo modal
+            const modal = document.getElementById('photoModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalSubtitle = document.getElementById('modalSubtitle');
+            const photoGrid = document.getElementById('photoGrid');
+            const modalSurpriseBtn = document.getElementById('modalSurpriseBtn');
+
+            modalTitle.textContent = "✨ Surprise! ✨";
+            modalSubtitle.textContent = randomMessage;
+
+            // Add surprise mode class
+            photoGrid.classList.add('surprise-mode');
+            photoGrid.innerHTML = '';
+            
+            const photoItem = document.createElement('div');
+            photoItem.className = 'photo-item';
+            
+            if (selectedPhoto.photo.includes('.jpg') || selectedPhoto.photo.includes('.png') || selectedPhoto.photo.includes('.jpeg')) {
+                const img = document.createElement('img');
+                img.src = selectedPhoto.photo;
+                
+                img.onerror = function() {
+                    photoItem.innerHTML = `<div style="padding: 20px; text-align: center;">📷<br>Image not found:<br><small>${selectedPhoto.photo}</small></div>`;
+                };
+                
+                photoItem.innerHTML = '<div style="padding: 20px;">Loading...</div>';
+                img.onload = function() {
+                    photoItem.innerHTML = '';
+                    photoItem.appendChild(img);
+                };
+                
+                photoItem.appendChild(img);
+            } else {
+                photoItem.textContent = selectedPhoto.photo;
+            }
+            
+            photoGrid.appendChild(photoItem);
+            
+            // Show surprise button in surprise mode
+            modalSurpriseBtn.style.display = 'block';
+            
             modal.classList.add('active');
             document.body.style.overflow = 'hidden';
         }
